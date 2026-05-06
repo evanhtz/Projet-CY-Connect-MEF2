@@ -6,7 +6,7 @@
 
 
 #define LIGNE 6
-#define COLONNE 7
+#define COLONNE 8
 
 void init_grille(char tab[LIGNE][COLONNE]);
 void affiche_grille(char tab[LIGNE][COLONNE]);
