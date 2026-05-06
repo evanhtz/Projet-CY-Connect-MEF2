@@ -6,3 +6,7 @@ void creer_grille(char tab[LIGNE][COLONNE]){
       }
     }
   }
+
+void remplir_grille(char tab[LIGNE][COLONNE]){
+
+}
