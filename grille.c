@@ -1,8 +1,8 @@
 #include "main.h"
 void creer_grille(char tab[LIGNE][COLONNE]){
     for(int i=0; i<LIGNE ; i++){
-      for(int j=0; j<COLONNE ; j++){
-          printf("%d",tab[i][j]);
+      	for(int j=0; j<COLONNE ; j++){
+          	printf("%d",tab[i][j]);
       }
         printf("\n");
     }
@@ -12,7 +12,6 @@ void remplir_grille(char tab[LIGNE][COLONNE]){
 	for (int i=0; i<LIGNE; i++){
 		for (int j=0; j<COLONNE; j++){
 			printf("|");
-			
 			if (tab[i][j] == 'X'){
 				printf("\033[31m●\033[0m"); // rouge
 			}else if (tab[i][j] == 'O'){
@@ -25,5 +24,4 @@ void remplir_grille(char tab[LIGNE][COLONNE]){
 	}
 	printf(" 1 2 3 4 5 6 7\n"); //numéros colonnes
 	printf("\n\n"); //saut de ligne entre grilles
-}
 }
