@@ -41,7 +41,7 @@ int main(){
 			}
 			break;
 		}
-		
+	//if nb joueur 2	
 		if(joueur == 'X'){ //changement de joueur
 			joueur = 'O';
 			nom_joueur = nom2;
@@ -50,6 +50,11 @@ int main(){
 			joueur = 'X';
 			nom_joueur = nom1;
 		}
+	//if nb joueur 3
+		//if
+		//else if
+		//else
 	}
+
   return 0; 
 }
