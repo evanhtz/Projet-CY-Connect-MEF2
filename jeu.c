@@ -10,6 +10,7 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
         if (tab[i][col] == ' ') {
             tab[i][col] = joueur;
         }
+        return 1;
     }
     
     printf("Erreur\n");
