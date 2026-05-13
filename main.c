@@ -16,6 +16,7 @@ int main(){
 
   	char tab[LIGNE][COLONNE];
   	creer_grille(tab);
+	pion_fixe(tab);
 
 	while(1){ //while infini
 		affiche_grille(tab);
@@ -30,6 +31,25 @@ int main(){
 				printf("colonne invalide\n");
 			}
 		}while(!ok); //ok == 0
+
+		if(victoire(tab, joueur)){ //victoire == 1
+			affiche_grille(tab);
+			if (joueur == 'X'){
+				printf("%s a gagné !\n", nom1);
+			}else{
+				printf("%s a gagné !\n", nom2);
+			}
+			break;
+		}
+		
+		if(joueur == 'X'){ //changement de joueur
+			joueur = 'O';
+			nom_joueur = nom2;
+		}
+		else{
+			joueur = 'X';
+			nom_joueur = nom1;
+		}
 	}
   return 0; 
 }
