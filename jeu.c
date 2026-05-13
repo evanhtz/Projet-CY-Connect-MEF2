@@ -1,7 +1,7 @@
 #include "main.h"
 
 int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur){
-    if(col<0 || col>COLONNE){
+    if(col<0 || col>=COLONNE){
         printf("Erreur\n");
         return 0;
     }
@@ -11,6 +11,7 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur){
       return 1; 
     }
   }
+    printf("erreur "\n);
   return 0; 
 }
       
