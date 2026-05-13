@@ -23,8 +23,9 @@ void affiche_grille(char tab[LIGNE][COLONNE]){
 				printf("\033[31m●\033[0m"); // rouge
 			}else if (tab[i][j] == 'O'){
 				printf("\033[33m●\033[0m"); // jaune
+			}else{
+				printf("%c",tab[i][j] );
 			}
-			printf("%c",tab[i][j] );
 		}	
 		printf("|\n"); //fermer grille à droite
 	}
