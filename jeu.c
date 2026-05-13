@@ -2,7 +2,7 @@
 
 int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
     if (col < 0 || col >= COLONNE) {
-        printf("Erreur\n");
+        printf("Colonne inexistante\n");
         return 0;
     }
     
@@ -13,7 +13,7 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
         }
     }
     
-    printf("Erreur\n");
+    printf("Colonne pleine\n");
     return 0; 
 }
 
