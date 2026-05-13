@@ -16,3 +16,47 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
     printf("Erreur\n");
     return 0; 
 }
+
+int check_horizontal(char tab[LIGNE][COLONNE], char joueur){
+    for(int i=0; i<LIGNE; i++){
+        for(int j=0; j<COLONNE; j++){
+            if(tab[i][j] == joueur && tab[i][j+1] == joueur && tab[i][j+2] == joueur && tab[i][j+3] == joueur && tab[i][j+4] == joueur){
+                return 1;
+            }
+        }
+    }
+    return 0; 
+}
+
+int check_vertical(char tab[LIGNE][COLONNE], char joueur){
+    for(int i=0; i<LIGNE; i++){
+        for(int j=0; j<COLONNE; j++){
+            if(tab[i][j] == joueur && tab[i+1][j] == joueur && tab[i+2][j] == joueur && tab[i+3][j] == joueur && tab[i+4][j] == joueur){
+                return 1;
+            }
+        }
+    }
+    return 0; 
+}
+
+int check_diag1(char tab[LIGNE][COLONNE], char joueur){
+    for(int i=0; i<LIGNE; i++){
+        for(int j=0; j<COLONNE; j++){
+            if(tab[i][j] == joueur && tab[i+1][j+1] == joueur && tab[i+2][j+2] == joueur && tab[i+3][j+3] == joueur && tab[i+4][j+4] == joueur){
+                return 1;
+            }
+        }
+    }
+    return 0; 
+}
+
+int check_diag2(char tab[LIGNE][COLONNE], char joueur){
+    for(int i=0; i<LIGNE; i++){
+        for(int j=0; j<COLONNE; j++){
+            if(tab[i][j] == joueur && tab[i-1][j+1] == joueur && tab[i-2][j+2] == joueur && tab[i-3][j+3] == joueur && tab[i-4][j+4] == joueur){
+                return 1;
+            }
+        }
+    }
+    return 0; 
+}
