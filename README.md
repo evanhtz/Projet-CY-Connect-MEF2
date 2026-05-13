@@ -2,9 +2,9 @@
 
 Bonjour bienvenu sur notre jeu CY-Connect
 
-c'est une puissance 5
+c'est un puissance 5
 
 Pour compiler : make
-Pour executer :  
+Pour executer : ./exec
 
-auteur :
+Auteur : Patrick Le, Djibril Martins, Evan Hirtz.
