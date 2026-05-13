@@ -15,7 +15,7 @@ int main(){
 	scanf("%s", nom2);
 
   	char tab[LIGNE][COLONNE];
-  	creer_grille(tab[LIGNE][COLONNE]);
+  	creer_grille(tab);
 
 	while(1){ //while infini
 		affiche_grille(tab);
@@ -30,6 +30,6 @@ int main(){
 				printf("colonne invalide\n");
 			}
 		}while(!ok); //ok == 0
-
+	}
   return 0; 
 }
