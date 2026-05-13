@@ -9,6 +9,7 @@ void creer_grille(char tab[LIGNE][COLONNE]){
   }
 
 void remplir_grille(char tab[LIGNE][COLONNE]){
+	printf(" 1 2 3 4 5 6 7\n"); //numéros colonnes
 	for (int i=0; i<LIGNE; i++){
 		for (int j=0; j<COLONNE; j++){
 			printf("|");
@@ -22,6 +23,5 @@ void remplir_grille(char tab[LIGNE][COLONNE]){
 		}	
 		printf("|\n"); //fermer grille à droite
 	}
-	printf(" 1 2 3 4 5 6 7\n"); //numéros colonnes
 	printf("\n\n"); //saut de ligne entre grilles
 }
