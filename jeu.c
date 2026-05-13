@@ -11,7 +11,7 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur){
       return 1; 
     }
   }
-    printf("erreur "\n);
+    printf("erreur \n");
   return 0; 
 }
       
