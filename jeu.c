@@ -6,7 +6,6 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur){
         return 0;
     }
   for(int i=LIGNE-1; i>=0; i--){
-    
     if(tab[LIGNE][COLONNE]==' '){
       tab[LIGNE][COLONNE]=joueur;
       return 1; 
