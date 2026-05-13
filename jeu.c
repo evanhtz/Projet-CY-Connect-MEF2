@@ -5,13 +5,13 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
         return 0;
     }
 
-    for(int i=0; i<LIGNE; i++)
-        if(tab[i][col]=='@'){
-            tab[i-1][col]=joueur;
-        }
+    if(tab[0][col]!=' '){
+        printf("Impossible , passage bloque \n");
+        return 0;
+    }
     
-    for (int i = LIGNE - 1; i >= 0; i--) {
-        if (tab[i][col] == ' ') {
+    for (int i = 0; i <LIGNE; i++) {
+        if (i==LIGNE-1 || tab[i+1][col]!=' ') {
             tab[i][col] = joueur;
             return 1; 
         }
