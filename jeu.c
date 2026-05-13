@@ -2,9 +2,13 @@
 
 int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
     if (col < 0 || col >= COLONNE) {
-        printf("Colonne inexistante\n");
         return 0;
     }
+
+    for(int i=0; i<LIGNE; i++)
+        if(tab[i][col]=='@'){
+            tab[i-1][col]=joueur;
+        }
     
     for (int i = LIGNE - 1; i >= 0; i--) {
         if (tab[i][col] == ' ') {
@@ -12,8 +16,6 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
             return 1; 
         }
     }
-    
-    printf("Colonne pleine\n");
     return 0; 
 }
 
