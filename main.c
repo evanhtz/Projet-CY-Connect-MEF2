@@ -13,10 +13,23 @@ int main(){
 	
 	printf("Nom du joueur 2 : ");
 	scanf("%s", nom2);
-  char tab[LIGNE][COLONNE];
-  
-  creer_grille(tab[LIGNE][COLONNE]);
-  remplir_grille(tab[LIGNE][COLONNE]);
+
+  	char tab[LIGNE][COLONNE];
+  	creer_grille(tab[LIGNE][COLONNE]);
+
+	while(1){ //while infini
+		affiche_grille(tab);
+		
+		do{
+			printf("%s, choisis une colonne : \n", nom_joueur);
+			scanf("%d", &col);
+			
+			ok = jouer_coup(tab, col -1, joueur);
+		
+			if (!ok){
+				printf("colonne invalide\n");
+			}
+		}while(!ok); //ok == 0
 
   return 0; 
 }
