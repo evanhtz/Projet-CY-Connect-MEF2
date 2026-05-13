@@ -14,7 +14,7 @@ void pion_fixe(char tab[LIGNE][COLONNE]){
     tab[5][7]='@';
 }
 
-void remplir_grille(char tab[LIGNE][COLONNE]){
+void affiche_grille(char tab[LIGNE][COLONNE]){
 	printf(" 1 2 3 4 5 6 7 8\n"); //numéros colonnes
 	for (int i=0; i<LIGNE; i++){
 		for (int j=0; j<COLONNE; j++){
