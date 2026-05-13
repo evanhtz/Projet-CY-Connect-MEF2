@@ -39,6 +39,7 @@ int check_vertical(char tab[LIGNE][COLONNE], char joueur){
     return 0; 
 }
 
+// pour verifier la diagonale 
 int check_diag1(char tab[LIGNE][COLONNE], char joueur){
     for(int i=0; i<LIGNE-4; i++){
         for(int j=0; j<COLONNE-4; j++){
@@ -50,6 +51,8 @@ int check_diag1(char tab[LIGNE][COLONNE], char joueur){
     return 0; 
 }
 
+
+// pour verifier la diagonale inverse
 int check_diag2(char tab[LIGNE][COLONNE], char joueur){
     for(int i=4; i<LIGNE; i++){
         for(int j=0; j<COLONNE-4; j++){
