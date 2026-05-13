@@ -25,3 +25,10 @@ void remplir_grille(char tab[LIGNE][COLONNE]){
 	}
 	printf("\n\n"); //saut de ligne entre grilles
 }
+
+void pion_fixe(char tab[LIGNE][COLONNE]){
+    tab[0][0]='@';
+    tab[0][7]='@';
+    tab[5][0]='@';
+    tab[5][7]='@';
+}
