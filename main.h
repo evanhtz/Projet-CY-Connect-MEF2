@@ -9,3 +9,14 @@
 
 void creer_grille(char tab[LIGNE][COLONNE]);
 void remplir_grille(char tab[LIGNE][COLONNE]);
+int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur);
+void animation_chute(char tab[LIGNE][COLONNE], int col, char joueur);
+int pivot(
+
+int horizontal(char tab[LIGNE][COLONNE], char joueur);
+int vertical(char tab[LIGNE][COLONNE], char joueur);
+int diag1(char tab[LIGNE][COLONNE], char joueur);
+int diag2(char tab[LIGNE][COLONNE], char joueur);
+
+int victoire(char tab[LIGNE][COLONNE], char joueur);
+int egalite(char tab[LIGNE][COLONNE]);
