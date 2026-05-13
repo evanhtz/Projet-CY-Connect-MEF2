@@ -9,11 +9,10 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
     for (int i = LIGNE - 1; i >= 0; i--) {
         if (tab[i][col] == ' ') {
             tab[i][col] = joueur;
+            return 1; 
         }
-        return 1;
     }
     
     printf("Erreur\n");
     return 0; 
 }
-      
