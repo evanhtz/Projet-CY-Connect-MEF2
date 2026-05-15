@@ -65,3 +65,11 @@ int check_diag2(char tab[LIGNE][COLONNE], char joueur){
     }
     return 0; 
 }
+
+int victoire(char tab[LIGNE][COLONNE], char joueur) {
+    if (check_horizontal(tab, joueur) || check_vertical(tab, joueur) || check_diag1(tab, joueur) || check_diag2(tab, joueur)) {
+            return 1;
+    }
+    return 0;
+}
+
