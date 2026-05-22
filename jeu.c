@@ -2,7 +2,7 @@
 
 int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
     if (col < 0 || col >= COLONNE) {
-        return 0;
+        return -1;
     }
 
     if(tab[0][col]!=' '){
