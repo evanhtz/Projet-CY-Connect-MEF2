@@ -7,7 +7,7 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
 
     if(tab[0][col]!=' '){
         printf("Impossible , passage bloque \n");
-        return 0;
+        return -1;
     }
     
     for (int i = 0; i <LIGNE; i++) {
@@ -16,7 +16,7 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
             return 1; 
         }
     }
-    return 0; 
+    return -1; 
 }
 
 int check_horizontal(char tab[LIGNE][COLONNE], char joueur){
