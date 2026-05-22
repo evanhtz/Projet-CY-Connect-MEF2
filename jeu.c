@@ -13,7 +13,7 @@ int jouer_coup(char tab[LIGNE][COLONNE], int col, char joueur) {
     for (int i = 0; i <LIGNE; i++) {
         if (i==LIGNE-1 || tab[i+1][col]!=' ') {
             tab[i][col] = joueur;
-            return 1; 
+            return i; 
         }
     }
     return -1; 
