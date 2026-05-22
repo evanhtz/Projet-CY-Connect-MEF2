@@ -73,3 +73,11 @@ int victoire(char tab[LIGNE][COLONNE], char joueur) {
     return 0;
 }
 
+int zone() {
+    int hasard = rand() % 2;
+    if (hasard == 0) {
+        return 3;
+    } else {
+        return 5;
+    }
+}
