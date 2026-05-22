@@ -15,3 +15,8 @@ int check_diag1(char tab[LIGNE][COLONNE], char joueur);
 int check_horizontal(char tab[LIGNE][COLONNE], char joueur);
 int check_vertical(char tab[LIGNE][COLONNE], char joueur);
 int victoire(char tab[LIGNE][COLONNE], char joueur);
+int zone();
+int verifier_pivot(int l_pivot, int c_pivot, int taille, int l_pion, int c_pion);
+void tourner_zone(char tab[LIGNE][COLONNE], int l_pivot, int c_pivot, int taille, int sens) ;
+void appliquer_gravite(char tab[LIGNE][COLONNE]) ;
+
