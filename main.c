@@ -85,10 +85,6 @@ int main(){
             joueur = 'X';
             nom_joueur = nom1;
         }
-    }
-
-    return 0; 
-}
-
+	}
   return 0; 
 }
