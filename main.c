@@ -1,85 +1,145 @@
 #include "main.h"
 
+
+ int saisie_entier() {
+    int valeur;
+    while (scanf("%d", &valeur) != 1) {
+        while (getchar() != '\n');
+        printf("\033[31mErreur de saisie : tu dois entrer un nombre !\033[0m\nReessaie : ");
+    }
+    return valeur;
+}
+
+// Sécurité pour forcer la saisie de lettres uniquement (pas de chiffres)
+void saisie_nom(char *nom) {
+    int valide;
+    do {
+        valide = 1;
+        scanf("%49s", nom);
+
+        // On vérifie chaque caractère du mot saisi
+        for (int i = 0; nom[i] != '\0'; i++) {
+            // Si le caractère n'est ni une minuscule ni une majuscule
+            if (!((nom[i] >= 'a' && nom[i] <= 'z') || (nom[i] >= 'A' && nom[i] <= 'Z'))) {
+                valide = 0;
+                break; // On arrête la vérification, le mot est invalide
+            }
+        }
+
+        if (valide == 0) {
+            printf("\033[31mErreur : Le nom ne doit contenir que des lettres (sans accents ni chiffres).\033[0m\nReessaie : ");
+        }
+    } while (valide == 0);
+}
+
 int main(){
-	srand(time(NULL));
+    srand(time(NULL));
     char joueur = 'X';
-	int col;
-	int ok;
-	int ligne_pion;
-	char nom1[50];
-	char nom2[50];
-	char *nom_joueur = nom1;
+    int col;
+    int ligne_pion;
+    char nom1[50];
+    char nom2[50];
+    char *nom_joueur = nom1;
 
-	printf("Nom du joueur 1 : ");
-	scanf("%s", nom1);
+    printf("\033[2J\033[H");
 
-	printf("Nom du joueur 2 : ");
-	scanf("%s", nom2);
+    printf("Nom du joueur 1 (X) : ");
+    saisie_nom(nom1); // Utilisation de notre nouvelle sécurité
 
-  	char tab[LIGNE][COLONNE];
-  	creer_grille(tab);
-	pion_fixe(tab);
+    printf("Nom du joueur 2 (O) : ");
+    saisie_nom(nom2); // Utilisation de notre nouvelle sécurité
 
-	while(1){
+    char tab[LIGNE][COLONNE];
+    creer_grille(tab);
+    pion_fixe(tab);
+
+    while(1){
+        printf("\033[2J\033[H");
+
+        printf("\n=== TOUR DE %s (%c) ===\n", nom_joueur, joueur);
         affiche_grille(tab);
 
         // --- ÉTAPE 1 : LE JOUEUR PLACE SON PION ---
         do{
-            printf("%s, choisis une colonne (1 a 8) : \n", nom_joueur);
-            scanf("%d", &col);
+            printf("%s, choisis une colonne (1 a 8) : ", nom_joueur);
+            col = saisie_entier();
 
-            // jouer_coup renvoie maintenant la ligne, ou -1 si c'est raté
+            if (col < 1 || col > 8) {
+                printf("\033[31mErreur : La colonne doit etre entre 1 et 8.\033[0m\n");
+                ligne_pion = -1;
+                continue;
+            }
+
             ligne_pion = jouer_coup(tab, col - 1, joueur);
 
             if (ligne_pion == -1){
-                printf("Colonne invalide ou pleine.\n");
+                printf("\033[31mColonne pleine. Reessaie.\033[0m\n");
             }
         } while(ligne_pion == -1);
 
-        // --- ÉTAPE 2 : LE PIVOT ---
+        printf("\033[2J\033[H");
+        printf("\n--- PION PLACE ---\n");
+        affiche_grille(tab);
+
+        // --- ÉTAPE 2 : LE PIVOT ALEATOIRE ---
         int taille = zone();
-        printf("L'ordinateur a choisi une zone de %dx%d pour le pivot !\n", taille, taille);
+        printf("Le programme a fixe une zone de rotation de %dx%d !\n", taille, taille);
 
         int l_pivot, c_pivot, sens;
         int pivot_valide = 0;
+        int demi = taille / 2;
 
         do {
-            // On demande les coordonnées (de 1 à 6 et de 1 à 8 pour faire simple pour le joueur)
-			int demi= taille/2;
-            printf("Choisis la LIGNE du centre du pivot (%d a %d) : ", demi +1, LIGNE - demi);
-            scanf("%d", &l_pivot);
-            printf("Choisis la COLONNE du centre du pivot (%d a %d) : ", demi + 1, COLONNE - demi);
-            scanf("%d", &c_pivot);
+            // Saisie ultra-sécurisée de la LIGNE
+            do {
+                printf("Choisis la LIGNE du centre du pivot (%d a %d) : ", demi + 1, LIGNE - demi);
+                l_pivot = saisie_entier();
+                if (l_pivot < demi + 1 || l_pivot > LIGNE - demi) {
+                    printf("\033[31mErreur : La ligne est hors des limites autorisees !\033[0m\n");
+                }
+            } while (l_pivot < demi + 1 || l_pivot > LIGNE - demi);
 
-            // On fait -1 pour s'adapter au tableau de l'ordinateur qui commence à 0
+            // Saisie ultra-sécurisée de la COLONNE
+            do {
+                printf("Choisis la COLONNE du centre du pivot (%d a %d) : ", demi + 1, COLONNE - demi);
+                c_pivot = saisie_entier();
+                if (c_pivot < demi + 1 || c_pivot > COLONNE - demi) {
+                    printf("\033[31mErreur : La colonne est hors des limites autorisees !\033[0m\n");
+                }
+            } while (c_pivot < demi + 1 || c_pivot > COLONNE - demi);
+
+            // On vérifie maintenant si le pion est bien à l'intérieur
             pivot_valide = verifier_pivot(l_pivot - 1, c_pivot - 1, taille, ligne_pion, col - 1);
 
             if (pivot_valide == 0) {
-                printf("Invalide ! Le carre sort du plateau ou ton pion n'est pas dedans.\n");
+                printf("\033[31mInvalide ! Ton pion fraichement joue n'est pas dans cette zone.\033[0m\n");
             }
         } while (pivot_valide == 0);
 
-        // --- Sécurité pour le sens de rotation ---
+        // --- ÉTAPE 3 : ROTATION ET GRAVITÉ ---
         do {
             printf("Sens de rotation (1 = droite, 2 = gauche) : ");
-            scanf("%d", &sens);
+            sens = saisie_entier();
 
             if (sens != 1 && sens != 2) {
-                printf("Erreur : Tu dois taper 1 pour la droite ou 2 pour la gauche.\n");
+                printf("\033[31mErreur : Tu dois taper 1 (droite) ou 2 (gauche).\033[0m\n");
             }
         } while (sens != 1 && sens != 2);
-        // ON TOURNE ET ON FAIT TOMBER LES PIONS ---
+
         tourner_zone(tab, l_pivot - 1, c_pivot - 1, taille, sens);
+
+        printf("\033[2J\033[H");
+        printf("\n--- APRES ROTATION ---\n");
+        affiche_grille(tab);
+
         appliquer_gravite(tab);
 
         // --- ÉTAPE 4 : VÉRIFICATION DE LA VICTOIRE ---
         if(victoire(tab, joueur)){
+            printf("\033[2J\033[H");
+            printf("\n--- RESULTAT FINAL ---\n");
             affiche_grille(tab);
-            if (joueur == 'X'){
-                printf("%s a gagne !\n", nom1);
-            }else{
-                printf("%s a gagne !\n", nom2);
-            }
+            printf("\n\033[32mBRAVO ! %s a gagne la partie !\033[0m\n", nom_joueur);
             break;
         }
 
@@ -92,6 +152,9 @@ int main(){
             joueur = 'X';
             nom_joueur = nom1;
         }
-	}
-  return 0;
+    }
+    return 0;
 }
+
+
+
