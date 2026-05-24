@@ -19,4 +19,6 @@ int zone();
 int verifier_pivot(int l_pivot, int c_pivot, int taille, int l_pion, int c_pion);
 void tourner_zone(char tab[LIGNE][COLONNE], int l_pivot, int c_pivot, int taille, int sens) ;
 void appliquer_gravite(char tab[LIGNE][COLONNE]) ;
+int saisie_entier();
+void saisie_nom(char *nom);
 
