@@ -1,1 +1,12 @@
-Djibril : j'ai fait la partie sur les test ... a completer
+Djibril Martins
+Evan Hirtz
+Patrick Le
+Projet CY Connect MEF 2
+
+
+
+Déroulement:
+On a vu au dernier CM de l'année que testeur et codeur travaillent ensemble, on s'est donc donné des taches spécifiques pour travailler efficacement.
+Evan et Patrick se sont chargés de la majorité du code et Djibril a fait la revue de code, la sécurité, les tests mais également des parties de code,
+il s'assure que le compilateur n'accepte pas des retours illogiques. Par exemple si l'utilisateur doit saisir un nom et qu'il met un nombre
+le programme doit faire en  sorte d'afficher un message d'erreur, c'est un exemple parmi tant d'autres. Voila comment on s'est organisé. 
