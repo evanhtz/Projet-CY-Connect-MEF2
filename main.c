@@ -17,12 +17,12 @@ void saisie_nom(char *nom) {
         valide = 1;
         scanf("%49s", nom);
 
-        // On vérifie chaque caractère du mot saisi
+        
         for (int i = 0; nom[i] != '\0'; i++) {
-            // Si le caractère n'est ni une minuscule ni une majuscule
+           
             if (!((nom[i] >= 'a' && nom[i] <= 'z') || (nom[i] >= 'A' && nom[i] <= 'Z'))) {
                 valide = 0;
-                break; // On arrête la vérification, le mot est invalide
+                break; 
             }
         }
 
@@ -47,7 +47,7 @@ int main(){
     saisie_nom(nom1); // Utilisation de notre nouvelle sécurité
 
     printf("Nom du joueur 2 (O) : ");
-    saisie_nom(nom2); // Utilisation de notre nouvelle sécurité
+    saisie_nom(nom2); 
 
     char tab[LIGNE][COLONNE];
     creer_grille(tab);
@@ -59,7 +59,7 @@ int main(){
         printf("\n=== TOUR DE %s (%c) ===\n", nom_joueur, joueur);
         affiche_grille(tab);
 
-        // --- ÉTAPE 1 : LE JOUEUR PLACE SON PION ---
+        //  ÉTAPE 1 : Le joeur place son pion
         do{
             printf("%s, choisis une colonne (1 a 8) : ", nom_joueur);
             col = saisie_entier();
@@ -81,7 +81,7 @@ int main(){
         printf("\n--- PION PLACE ---\n");
         affiche_grille(tab);
 
-        // --- ÉTAPE 2 : LE PIVOT ALEATOIRE ---
+        //  ÉTAPE 2 : Le pivot aléatoire
         int taille = zone();
         printf("Le programme a fixe une zone de rotation de %dx%d !\n", taille, taille);
 
@@ -108,7 +108,7 @@ int main(){
                 }
             } while (c_pivot < demi + 1 || c_pivot > COLONNE - demi);
 
-            // On vérifie maintenant si le pion est bien à l'intérieur
+            
             pivot_valide = verifier_pivot(l_pivot - 1, c_pivot - 1, taille, ligne_pion, col - 1);
 
             if (pivot_valide == 0) {
@@ -116,7 +116,7 @@ int main(){
             }
         } while (pivot_valide == 0);
 
-        // --- ÉTAPE 3 : ROTATION ET GRAVITÉ ---
+        //  ÉTAPE 3 : Rotation et gravité
         do {
             printf("Sens de rotation (1 = droite, 2 = gauche) : ");
             sens = saisie_entier();
@@ -134,7 +134,7 @@ int main(){
 
         appliquer_gravite(tab);
 
-        // --- ÉTAPE 4 : VÉRIFICATION DE LA VICTOIRE ---
+        // --- ÉTAPE 4 : Vérification de la victoire
         if(victoire(tab, joueur)){
             printf("\033[2J\033[H");
             printf("\n--- RESULTAT FINAL ---\n");
