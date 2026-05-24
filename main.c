@@ -45,9 +45,10 @@ int main(){
 
         do {
             // On demande les coordonnées (de 1 à 6 et de 1 à 8 pour faire simple pour le joueur)
-            printf("Choisis la LIGNE du centre du pivot (1 a 6) : ");
+			int demi= taille/2;
+            printf("Choisis la LIGNE du centre du pivot (%d a %d) : ", demi +1, LIGNE - demi);
             scanf("%d", &l_pivot);
-            printf("Choisis la COLONNE du centre du pivot (1 a 8) : ");
+            printf("Choisis la COLONNE du centre du pivot (%d a %d) : ", demi + 1, COLONNE - demi);
             scanf("%d", &c_pivot);
 
             // On fait -1 pour s'adapter au tableau de l'ordinateur qui commence à 0
