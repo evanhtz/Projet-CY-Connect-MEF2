@@ -111,14 +111,14 @@ void tourner_zone(char tab[LIGNE][COLONNE], int l_pivot, int c_pivot, int taille
 
     char temp[5][5];
 
-    // 1. On copie la zone
+    
     for(int i = 0; i < taille; i++) {
         for(int j = 0; j < taille; j++) {
             temp[i][j] = tab[l_debut + i][c_debut + j];
         }
     }
 
-    // 2. On réécrit en tournant
+    
     for(int i = 0; i < taille; i++) {
         for(int j = 0; j < taille; j++) {
             if (sens == 1) {
